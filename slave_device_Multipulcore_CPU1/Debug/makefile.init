@@ -1,0 +1,10 @@
+################################################################################
+# Automatically-generated file. Do not edit!
+################################################################################
+
+arg1 = $(1)
+export PATH=D:\e2studio\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\;D:\e2studio\eclipse\plugins\com.renesas.ide.exttools.busybox.win32.x86_64_1.3.6.v20230615-0931\bin\;D:\e2studio\eclipse\plugins\com.renesas.ide.exttools.gnumake.win32.x86_64_4.3.1.v20240909-0854\mk\;D:\e2studio\eclipse\plugins\com.renesas.ide.exttools.scandep.win32.x86_64_1.0.0.v20230915-1033\sd\;D:/e2studio/eclipse//plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.7.v20250502-0916/jre/bin/server;D:/e2studio/eclipse//plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.7.v20250502-0916/jre/bin;D:\VMware-workstation\bin\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;D:\Git\Git\cmd;C:\Users\YiBo_Zhang\.local\bin\;C:\pandoc-3.10-windows-x86_64\pandoc-3.10;D:\Python\Scripts\;D:\Python\;C:\Users\YiBo_Zhang\AppData\Local\Microsoft\WindowsApps;D:\VScode\Microsoft VS Code\bin;D:\e2studio\eclipse
+export TCINSTALL=D:\e2studio\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64$(call arg1,\)
+export CWD=$(CURDIR)
+export TC_VERSION=21.1.1
+export PWD=$(CURDIR)
