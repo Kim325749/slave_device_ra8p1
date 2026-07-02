@@ -50,6 +50,19 @@ static uint32_t g_period_buf[3] = {0};
 /* ---- 6 轴当前角度缓存（用于查询回传） ---- */
 static uint16_t g_current_angles[SG90_COUNT] = {0};
 
+/* ---- 机械臂各轴归位偏移量: 上位机坐标 0° → 舵机实际角度 ---- */
+const uint16_t g_sg90_arm_home_offset[SG90_ARM_COUNT] = {
+    SG90_HOME_BASE, SG90_HOME_J1, SG90_HOME_J2, SG90_HOME_J3
+};
+
+/* ---- 机械臂各轴方向符号: +1=正向, -1=反向 ---- */
+const int8_t g_sg90_arm_dir[SG90_ARM_COUNT] = {
+    -1,  /* BASE: 反向 (对调正负) */
+    1,   /* J1:   正向 */
+    -1,  /* J2:   反向 (对调正负) */
+    1    /* J3:   正向 */
+};
+
 /* ---- 内部：舵机号 → 定时器索引 ---- */
 static uint8_t GetTimerIndex(uint8_t servo_id)
 {

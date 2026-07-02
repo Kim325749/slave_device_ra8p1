@@ -58,7 +58,10 @@ void init_task_entry_entry(void *pvParameters) {
 
     /* ===== 阶段 4: 舵机上电归位 ===== */
     {
-        uint16_t home_pos[6] = {90, 90, 90, 90, 90, 90};
+        uint16_t home_pos[6] = {
+            SG90_HOME_BASE, SG90_HOME_J1, SG90_HOME_J2, SG90_HOME_J3,
+            90, 90  /* CAM_P, CAM_T */
+        };
         SG90_SetAllAnglesRampSeq(home_pos, 1, 20);
     }
     UART_CMD_SendStr("[SERVO] HOME 90 DONE\r\n");

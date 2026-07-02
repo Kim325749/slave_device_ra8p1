@@ -18,6 +18,7 @@
 #include "queue.h"
 #include "common_data.h"
 #include "Handware/UART_CMD.h"
+#include "Handware/SG90.h"
 #include "ipc/ipc_manager.h"
 #include <string.h>
 #include <stdio.h>
@@ -64,9 +65,10 @@ static int arm_parse_str(const char *str, uint16_t angles[ARM_AXIS_COUNT])
         }
         if (!has) return -1;           /* 缺数值 → 格式错误 */
 
-        /* 上位机角度 → 舵机角度: servo = 90 + host_angle, 钳位 0~180 */
+        /* 上位机角度 → 舵机角度: servo = home_offset + dir × host_angle, 钳位 0~180 */
         int16_t host  = negative ? -(int16_t)acc : (int16_t)acc;
-        int16_t servo = 90 + host;
+        int16_t servo = (int16_t)g_sg90_arm_home_offset[i]
+                      + (int16_t)g_sg90_arm_dir[i] * host;
         if (servo < 0)   servo = 0;
         if (servo > 180) servo = 180;
         angles[i] = (uint16_t)servo;

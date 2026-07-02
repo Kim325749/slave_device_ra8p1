@@ -71,6 +71,19 @@ extern "C"{
 /* ---- 机械臂舵机数量 ---- */
 #define SG90_ARM_COUNT      4
 
+/* ---- 机械臂各轴归位偏移量（上位机坐标系 0° 映射到此舵机角度） ----
+ * 上位机发送 $ARM,0,0,0,0 时，BASE→30°, J1/J2/J3→90°
+ * 即高位机角度 0 对应舵机归位位置，而非硬编码的 90° 中立点 */
+#define SG90_HOME_BASE      150
+#define SG90_HOME_J1        90
+#define SG90_HOME_J2        90
+#define SG90_HOME_J3        90
+extern const uint16_t g_sg90_arm_home_offset[SG90_ARM_COUNT];
+
+/* ---- 机械臂各轴方向符号（+1=正向, -1=反向, 上位机正角度对应舵机角度增减）
+ * 变换公式: servo = home_offset[axis] + dir[axis] × host_angle */
+extern const int8_t g_sg90_arm_dir[SG90_ARM_COUNT];
+
 /* ---- 摄像头云台舵机索引 ---- */
 #define SG90_CAM_PAN        4    /* 水平旋转（保留） */
 #define SG90_CAM_TILT       5    /* 垂直俯仰（保留） */

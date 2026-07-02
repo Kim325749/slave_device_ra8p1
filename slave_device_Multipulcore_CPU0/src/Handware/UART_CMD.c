@@ -22,6 +22,7 @@
 #include "semphr.h"
 #include "queue.h"
 #include "common_data.h"
+#include "SG90.h"
 #include <string.h>
 
 /* ================================================================
@@ -327,10 +328,11 @@ int Servo_CMD_Parse(uint16_t angles_out[ARM_AXIS_COUNT])
             }
             else if (ch == ',' || ch == '\r' || ch == '\n') {
                 if (s_has_digit && s_axis_idx < ARM_AXIS_COUNT) {
-                    /* 上位机坐标系 → 舵机坐标系: servo = 90 + host_angle */
+                    /* 上位机坐标系 → 舵机坐标系: servo = home_offset + dir × host_angle */
                     int16_t host_angle = (int16_t)s_angle_acc;
                     if (s_negative) host_angle = -host_angle;
-                    int16_t servo_angle = 90 + host_angle;
+                    int16_t servo_angle = (int16_t)g_sg90_arm_home_offset[s_axis_idx]
+                                        + (int16_t)g_sg90_arm_dir[s_axis_idx] * host_angle;
                     if (servo_angle < 0)   servo_angle = 0;
                     if (servo_angle > 180) servo_angle = 180;
                     angles_out[s_axis_idx] = (uint16_t)servo_angle;
