@@ -17,6 +17,7 @@
 #include "common_data.h"
 #include "ipc/ipc_manager.h"
 #include "Handware/Motor.h"
+#include "Handware/WS2812.h"
 
 void chassis_task_entry_entry(void *pvParameters) {
     FSP_PARAMETER_NOT_USED(pvParameters);
@@ -36,6 +37,8 @@ void chassis_task_entry_entry(void *pvParameters) {
                 case CMD_MOTOR_STOP:        Motor_Stop();                break;
                 default: break;
             }
+            /* 更新小车运动状态标志 */
+            g_car_moving = (cmd.type != CMD_MOTOR_STOP);
         }
         /* 无新命令 → 保持当前运动状态不变 */
 

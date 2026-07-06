@@ -25,6 +25,7 @@ typedef enum {
     CMD_MOTOR_LEFT_SHIFT,
     CMD_MOTOR_RIGHT_SHIFT,
     CMD_MOTOR_STOP,
+    CMD_LIGHT_COLOR,
 } cmd_type_t;
 
 /* ---- 命令消息 (16 bytes, 对齐 motor_queue/arm_queue 的元素大小) ---- */

@@ -26,6 +26,12 @@ StaticQueue_t g_arm_queue_memory;
 uint8_t g_arm_queue_queue_memory[16 * 10];
 #endif
 void rtos_startup_err_callback(void *p_instance, void *p_data);
+QueueHandle_t g_light_queue;
+#if 1
+StaticQueue_t g_light_queue_memory;
+uint8_t g_light_queue_queue_memory[16 * 1];
+#endif
+void rtos_startup_err_callback(void *p_instance, void *p_data);
 void g_common_init(void) {
 	g_uart_semaphore =
 #if 1
@@ -77,5 +83,19 @@ void g_common_init(void) {
 					);
 	if (NULL == g_arm_queue) {
 		rtos_startup_err_callback(g_arm_queue, 0);
+	}
+	g_light_queue =
+#if 1
+			xQueueCreateStatic(
+#else
+                xQueueCreate(
+                #endif
+					1, 16
+#if 1
+					, &g_light_queue_queue_memory[0], &g_light_queue_memory
+#endif
+					);
+	if (NULL == g_light_queue) {
+		rtos_startup_err_callback(g_light_queue, 0);
 	}
 }

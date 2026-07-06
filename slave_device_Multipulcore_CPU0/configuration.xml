@@ -1557,6 +1557,12 @@
       <property id="rtos.awsfreertos.object.queue.queue_length" value="10"/>
       <property id="rtos.awsfreertos.object.queue.allocation" value="rtos.awsfreertos.object.queue.allocation.static"/>
     </object>
+    <object id="rtos.awsfreertos.object.queue.1964969331">
+      <property id="rtos.awsfreertos.object.queue.symbol" value="g_light_queue"/>
+      <property id="rtos.awsfreertos.object.queue.item_size" value="16"/>
+      <property id="rtos.awsfreertos.object.queue.queue_length" value="1"/>
+      <property id="rtos.awsfreertos.object.queue.allocation" value="rtos.awsfreertos.object.queue.allocation.static"/>
+    </object>
     <context id="_hal.0">
       <stack module="module.driver.ioport_on_ioport.0"/>
       <stack module="module.middleware.rm_freertos_port.0"/>

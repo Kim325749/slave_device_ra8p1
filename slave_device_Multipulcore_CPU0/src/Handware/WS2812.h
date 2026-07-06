@@ -90,6 +90,17 @@ void Effect_RainBreath(void);
 /** 主循环入口: 顺序运行 4 种动画效果 (每个效果完成后自动切换) */
 void WS2812_RunEffect(void);
 
+/* ---- 运动状态指示 ---- */
+
+/** 小车运动标志 (Chassis_Task 设置) */
+extern volatile bool g_car_moving;
+
+/** 机械臂运动标志 (Arm_Task 设置) */
+extern volatile bool g_arm_moving;
+
+/** 状态驱动主循环入口: 根据运动状态自动切换灯带颜色 */
+void WS2812_RunState(void);
+
 #ifdef __cplusplus
 }
 #endif

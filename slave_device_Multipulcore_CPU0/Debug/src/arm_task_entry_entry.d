@@ -75,7 +75,8 @@ src/arm_task_entry_entry.o: ..\src\arm_task_entry_entry.c \
   D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_adc_b.h \
   D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_adc_api.h \
   D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_elc_api.h \
-  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\r_adc_b_cfg.h
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\r_adc_b_cfg.h \
+  ..\src\Handware\WS2812.h
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_gen\arm_task_entry.h:
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\bsp_api.h:
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\fsp_common_api.h:
@@ -154,3 +155,4 @@ D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_adc_b
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_adc_api.h:
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_elc_api.h:
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\r_adc_b_cfg.h:
+..\src\Handware\WS2812.h:

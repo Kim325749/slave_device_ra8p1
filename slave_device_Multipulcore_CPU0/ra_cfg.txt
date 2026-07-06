@@ -1961,3 +1961,9 @@ FSP Configuration
     Queue Length (Items): 10
     Memory Allocation: Static
     
+  Object "g_light_queue Queue"
+    Symbol: g_light_queue
+    Item Size (Bytes): 16
+    Queue Length (Items): 1
+    Memory Allocation: Static
+    

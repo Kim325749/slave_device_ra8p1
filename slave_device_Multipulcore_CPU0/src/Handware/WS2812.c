@@ -15,6 +15,9 @@
 #include "r_spi_b.h"
 #include "FreeRTOS.h"
 #include "task.h"
+#include "queue.h"
+#include "common_data.h"
+#include "ipc/ipc_manager.h"
 #include <string.h>
 
 /* ============================================================
@@ -42,6 +45,14 @@ static bool g_ws2812_ready = false;
 
 /** 效果索引 (用于 WS2812_RunEffect 循环) */
 static uint8_t g_effect_idx = 0;
+
+/* ---- 运动状态标志 (Chassis_Task / Arm_Task 写入) ---- */
+volatile bool g_car_moving = false;
+volatile bool g_arm_moving = false;
+
+/** 当前灯带显示模式: false=自动状态驱动, true=手动颜色覆盖 */
+static bool g_manual_override = false;
+static uint8_t g_manual_r = 255, g_manual_g = 255, g_manual_b = 255;
 
 /* ============================================================
  *  内部函数声明
@@ -361,4 +372,72 @@ void WS2812_RunEffect(void)
     }
 
     g_effect_idx = (g_effect_idx + 1) % 4;
+}
+
+/* ============================================================
+ *  WS2812_SetColor — 全带纯色 (无动画)
+ * ============================================================ */
+void WS2812_SetColor(uint8_t R, uint8_t G, uint8_t B)
+{
+    for (uint16_t i = 0; i < WS2812_NUM_LEDS; i++)
+    {
+        WS_SetPixelBuf(i, G, R, B);
+    }
+    WS_Show();
+}
+
+/* ============================================================
+ *  WS2812_RunState — 状态驱动主循环
+ *
+ *  优先级: 手动覆盖 > 机械臂(蓝) > 小车(绿) > 空闲(白)
+ *  每次调用阻塞 ~30ms (vTaskDelay)
+ * ============================================================ */
+void WS2812_RunState(void)
+{
+    if (!g_ws2812_ready) return;
+
+    /* 1. 运动状态优先: 只要动起来就清除手动模式 */
+    if (g_arm_moving || g_car_moving)
+    {
+        g_manual_override = false;
+    }
+
+    /* 2. 始终检查灯带队列 (新颜色命令可随时覆盖) */
+    {
+        cmd_msg_t light_cmd;
+        if (xQueueReceive(g_light_queue, &light_cmd, 0) == pdTRUE)
+        {
+            if (light_cmd.type == CMD_LIGHT_COLOR)
+            {
+                g_manual_override = true;
+                g_manual_r = (uint8_t)light_cmd.arm_angles[0];
+                g_manual_g = (uint8_t)light_cmd.arm_angles[1];
+                g_manual_b = (uint8_t)light_cmd.arm_angles[2];
+            }
+        }
+    }
+
+    /* 3. 手动模式: 保持手动颜色 */
+    if (g_manual_override)
+    {
+        WS2812_SetColor(g_manual_r, g_manual_g, g_manual_b);
+        vTaskDelay(pdMS_TO_TICKS(30));
+        return;
+    }
+
+    /* 4. 自动模式: 机械臂(蓝) > 小车(绿) > 空闲(白) */
+    if (g_arm_moving)
+    {
+        WS2812_SetColor(0, 0, 255);   /* 蓝色 */
+    }
+    else if (g_car_moving)
+    {
+        WS2812_SetColor(0, 255, 0);   /* 绿色 */
+    }
+    else
+    {
+        WS2812_SetColor(255, 255, 255); /* 白色 */
+    }
+
+    vTaskDelay(pdMS_TO_TICKS(30));
 }

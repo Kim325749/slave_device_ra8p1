@@ -64,7 +64,18 @@ src/chassis_task_entry_entry.o: ..\src\chassis_task_entry_entry.c \
   D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\bsp\bsp_pin_cfg.h \
   D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_gpt.h \
   D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_timer_api.h \
-  ..\src\ipc\ipc_manager.h ..\src\Handware\Motor.h
+  ..\src\ipc\ipc_manager.h ..\src\Handware\Motor.h \
+  ..\src\Handware\WS2812.h ..\src\Handware\hw_instances.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_sci_b_uart.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_uart_api.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_transfer_api.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\r_sci_b_uart_cfg.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_spi_b.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_spi_api.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_adc_b.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_adc_api.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_elc_api.h \
+  D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\r_adc_b_cfg.h
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_gen\chassis_task_entry.h:
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\bsp_api.h:
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\fsp_common_api.h:
@@ -132,3 +143,15 @@ D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_gpt.h
 D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_timer_api.h:
 ..\src\ipc\ipc_manager.h:
 ..\src\Handware\Motor.h:
+..\src\Handware\WS2812.h:
+..\src\Handware\hw_instances.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_sci_b_uart.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_uart_api.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_transfer_api.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\r_sci_b_uart_cfg.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_spi_b.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_spi_api.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\instances\r_adc_b.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_adc_api.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra\fsp\inc\api\r_elc_api.h:
+D:\Renesas\ Project3\slave_device_Multipulcore_CPU0\ra_cfg\fsp_cfg\r_adc_b_cfg.h:

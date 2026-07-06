@@ -203,10 +203,10 @@
       <configSetting altId="p806.gpio_mode.gpio_mode_out.low" configurationId="p806.gpio_mode"/>
       <configSetting altId="pb06.gpio_mode.gpio_mode_peripheral" configurationId="pb06.gpio_mode"/>
       <configSetting altId="pb07.gpio_mode.gpio_mode_peripheral" configurationId="pb07.gpio_mode"/>
-      <configSetting altId="sci2.rxd2.p802" configurationId="sci2.rxd2" isUsedByDriver="true" peripheral="SCI2"/>
-      <configSetting altId="sci2.txd2.p801" configurationId="sci2.txd2" isUsedByDriver="true" peripheral="SCI2"/>
-      <configSetting altId="sci4.rxd4.p414" configurationId="sci4.rxd4" peripheral="SCI4"/>
-      <configSetting altId="sci4.txd4.p415" configurationId="sci4.txd4" peripheral="SCI4"/>
+      <configSetting altId="sci2.rxd2.p802" configurationId="sci2.rxd2" peripheral="SCI2"/>
+      <configSetting altId="sci2.txd2.p801" configurationId="sci2.txd2" peripheral="SCI2"/>
+      <configSetting altId="sci4.rxd4.p414" configurationId="sci4.rxd4" isUsedByDriver="true" peripheral="SCI4"/>
+      <configSetting altId="sci4.txd4.p415" configurationId="sci4.txd4" isUsedByDriver="true" peripheral="SCI4"/>
       <configSetting altId="spi1.mosi1.p708" configurationId="spi1.mosi1" isUsedByDriver="true" peripheral="SPI1"/>
       <configSetting altId="spi1.rspck1.p102" configurationId="spi1.rspck1" isUsedByDriver="true" peripheral="SPI1"/>
     </pincfg>

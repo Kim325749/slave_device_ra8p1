@@ -224,6 +224,48 @@ void uart_rx_task_entry_entry(void *pvParameters)
                         uart_tx_send_str("#CAR_ERR\r\n");
                     }
                 }
+                else if (0 == strncmp((const char *)line_buf, "$LIGHT,", 7))
+                {
+                    /* 解析 $LIGHT,R,G,B\n */
+                    const char *p = (const char *)line_buf + 7;
+                    uint8_t rgb[3];
+                    uint8_t parse_ok = 1;
+                    do {
+                        for (int i = 0; i < 3; i++)
+                        {
+                            while (*p == ' ' || *p == '\t') p++;
+                            uint16_t val = 0;
+                            uint8_t has = 0;
+                            while (*p >= '0' && *p <= '9')
+                            {
+                                val = val * 10 + (uint16_t)(*p - '0');
+                                if (val > 255) val = 255;
+                                has = 1;
+                                p++;
+                            }
+                            if (!has) { parse_ok = 0; break; }
+                            rgb[i] = (uint8_t)val;
+                            while (*p == ' ' || *p == '\t') p++;
+                            if (i < 2 && *p != ',') { parse_ok = 0; break; }
+                            if (i < 2) p++;
+                        }
+                    } while (0);
+
+                    if (parse_ok)
+                    {
+                        cmd_msg_t cmd;
+                        cmd.type = CMD_LIGHT_COLOR;
+                        cmd.arm_angles[0] = rgb[0];  /* R */
+                        cmd.arm_angles[1] = rgb[1];  /* G */
+                        cmd.arm_angles[2] = rgb[2];  /* B */
+                        xQueueOverwrite(g_light_queue, &cmd);
+                        uart_tx_send_str("#LIGHT_OK\r\n");
+                    }
+                    else
+                    {
+                        uart_tx_send_str("#LIGHT_ERR\r\n");
+                    }
+                }
                 else
                 {
                     uart_tx_send_str("#UNK\r\n");

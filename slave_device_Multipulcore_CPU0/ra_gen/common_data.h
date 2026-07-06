@@ -23,6 +23,7 @@ extern SemaphoreHandle_t g_uart_semaphore;
 extern QueueHandle_t g_tx_queue;
 extern QueueHandle_t g_motor_queue;
 extern QueueHandle_t g_arm_queue;
+extern QueueHandle_t g_light_queue;
 void g_common_init(void);
 FSP_FOOTER
 #endif /* COMMON_DATA_H_ */
